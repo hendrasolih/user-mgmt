@@ -16,7 +16,7 @@ export default function UsersPage() {
 
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
-  const [pageSize, setPageSize] = useState(10);
+  const [pageSize, setPageSize] = useState(5);
   const [open, setOpen] = useState(false);
   const [editing, setEditing] = useState<User | null>(null);
 

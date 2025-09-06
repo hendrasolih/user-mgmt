@@ -4,8 +4,9 @@ export default function UsersTable({
   users, onEdit, onDelete,
 }: { users: User[]; onEdit: (u: User) => void; onDelete: (u: User) => void; }) {
   return (
-    <div className="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-gray-200">
-      <table className="min-w-full divide-y divide-gray-200">
+    <div className="rounded-2xl bg-white shadow-sm ring-1 ring-gray-200">
+      <div className="overflow-x-auto">
+        <table className="min-w-max divide-y divide-gray-200">
         <thead className="bg-gray-50">
           <tr>
             <th className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500">Name</th>
@@ -33,7 +34,8 @@ export default function UsersTable({
             </tr>
           ))}
         </tbody>
-      </table>
+        </table>
+      </div>
     </div>
   );
 }
