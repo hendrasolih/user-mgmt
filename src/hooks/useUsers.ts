@@ -13,7 +13,7 @@ export function useCreateUser() {
     onSuccess: (created) => {
       qc.setQueryData<User[]>(["users"], (old = []) => {
         const maxId = old.reduce((m, u) => Math.max(m, u.id), 0);
-        return [...old, { ...created, id: (created as any).id ?? maxId + 1 }];
+        return [{ ...created, id: created.id ?? maxId + 1 }, ...old];
       });
     },
   });
